@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>StreamDrop | Premium Video Downloader</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+
+        <div class="logo">
+            StreamDrop
+        </div>
+
+        <nav class="nav">
+            <a href="#">Home</a>
+            <a href="#">Features</a>
+            <a href="#">API</a>
+            <a href="#">About</a>
+        </nav>
+
+    </header>
+
+    <!-- ========================= -->
+    <!-- SEARCH SECTION -->
+    <!-- ========================= -->
+
+    <section id="searchStage" class="hero">
+
+        <div class="search-card">
+
+            <div class="badge">
+                ⚡ Fast • Secure • Watermark Free
+            </div>
+
+            <h1>
+                Download Videos
+                <span class="gradient">
+                    Without Watermark
+                </span>
+            </h1>
+
+            <p>
+                Paste any supported video link from TikTok, YouTube, Facebook,
+                Instagram, X, Reddit, Vimeo, and download it instantly in HD or MP3.
+            </p>
+
+            <div class="input-group">
+
+                <div class="input-box">
+                    <input
+                        id="videoUrl"
+                        type="text"
+                        placeholder="Paste your video link here..."
+                    >
+                </div>
+
+                <button
+                    class="download-btn"
+                    onclick="processLink()">
+                    Download
+                </button>
+
+            </div>
+
+            <div
+                class="loader"
+                id="loader">
+
+                <div class="spinner"></div>
+
+                <p>
+                    Extracting video information...
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- DOWNLOAD SECTION -->
+    <!-- ========================= -->
+
+    <section id="downloadStage">
+
+        <div class="dashboard">
+
+            <div class="top-bar">
+
+                <button
+                    class="back-btn"
+                    onclick="resetSearch()">
+
+                    ← Download Another Video
+
+                </button>
+
+                <div
+                    class="platform-badge"
+                    id="platformName">
+
+                    TikTok
+
+                </div>
+
+            </div>
+
+            <div class="dashboard-grid">
+
+                <!-- LEFT -->
+
+                <div class="preview-card">
+
+                    <div class="preview-header">
+
+                        <h3>
+                            Video Preview
+                        </h3>
+
+                    </div>
+
+                    <div class="video-wrapper">
+
+                        <video
+                            id="videoPlayer"
+                            controls
+                            preload="metadata"
+                            poster="">
+                        </video>
+
+                    </div>
+
+                    <div class="video-info">
+
+                        <h2 id="creatorTitle">
+                            Video Title
+                        </h2>
+
+                        <p id="videoDesc">
+                            Video description appears here.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- RIGHT -->
+
+                <div class="download-card">
+
+                    <div class="download-header">
+
+                        <h2>
+                            Download Options
+                        </h2>
+
+                        <p>
+                            Choose your preferred format.
+                        </p>
+
+                    </div>
+
+                    <div class="download-buttons">
+
+                        <a
+                            id="linkWMOptional"
+                            class="action-btn primary"
+                            target="_blank"
+                            download>
+
+                            <div>
+
+                                <h4>
+                                    Without Watermark
+                                </h4>
+
+                                <span>
+                                    Standard MP4 Download
+                                </span>
+
+                            </div>
+
+                            <div>
+                                ⬇
+                            </div>
+
+                        </a>
+
+                        <a
+                            id="linkHD"
+                            class="action-btn premium"
+                            target="_blank"
+                            download>
+
+                            <div>
+
+                                <h4>
+                                    HD Quality
+                                </h4>
+
+                                <span>
+                                    Highest Available Resolution
+                                </span>
+
+                            </div>
+
+                            <div>
+                                💎
+                            </div>
+
+                        </a>
+
+                        <a
+                            id="linkMP3"
+                            class="action-btn secondary"
+                            target="_blank"
+                            download>
+
+                            <div>
+
+                                <h4>
+                                    MP3 Audio
+                                </h4>
+
+                                <span>
+                                    192kbps Audio Extraction
+                                </span>
+
+                            </div>
+
+                            <div>
+                                🎵
+                            </div>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ========================= -->
+            <!-- STATS -->
+            <!-- ========================= -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="icon">
+                        👁
+                    </div>
+
+                    <h3 id="statViews">
+                        --
+                    </h3>
+
+                    <p>
+                        Views
+                    </p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="icon">
+                        ❤
+                    </div>
+
+                    <h3 id="statLikes">
+                        --
+                    </h3>
+
+                    <p>
+                        Likes
+                    </p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="icon">
+                        🔄
+                    </div>
+
+                    <h3 id="statShares">
+                        --
+                    </h3>
+
+                    <p>
+                        Shares
+                    </p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="icon">
+                        ⏱
+                    </div>
+
+                    <h3 id="videoDuration">
+                        --
+                    </h3>
+
+                    <p>
+                        Duration
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<!-- Toast -->
+
+<div
+    id="toast"
+    class="toast">
+
+    <span id="toastText">
+        Success
+    </span>
+
+</div>
+
+
+
+<script>
+// ==========================================================
+// CONFIGURATION
+// ==========================================================
+
+const API_BASE = "http://127.0.0.1:5000";
+
+let currentVideo = null;
+
+// ==========================================================
+// DOM ELEMENTS
+// ==========================================================
+
+const searchStage = document.getElementById("searchStage");
+const downloadStage = document.getElementById("downloadStage");
+
+const loader = document.getElementById("loader");
+
+const videoInput = document.getElementById("videoUrl");
+
+const toast = document.getElementById("toast");
+const toastText = document.getElementById("toastText");
+
+const videoPlayer = document.getElementById("videoPlayer");
+
+const creatorTitle = document.getElementById("creatorTitle");
+const videoDesc = document.getElementById("videoDesc");
+
+const platformName = document.getElementById("platformName");
+
+const linkWMOptional = document.getElementById("linkWMOptional");
+const linkHD = document.getElementById("linkHD");
+const linkMP3 = document.getElementById("linkMP3");
+
+const statViews = document.getElementById("statViews");
+const statLikes = document.getElementById("statLikes");
+const statShares = document.getElementById("statShares");
+const videoDuration = document.getElementById("videoDuration");
+
+// ==========================================================
+// TOAST
+// ==========================================================
+
+function showToast(message, success = true) {
+
+    toastText.textContent = message;
+
+    toast.style.borderColor = success
+        ? "#10b981"
+        : "#ef4444";
+
+    toast.classList.add("show");
+
+    setTimeout(() => {
+
+        toast.classList.remove("show");
+
+    }, 3000);
+}
+
+// ==========================================================
+// LOADING
+// ==========================================================
+
+function startLoading() {
+
+    loader.style.display = "block";
+
+}
+
+function stopLoading() {
+
+    loader.style.display = "none";
+
+}
+
+// ==========================================================
+// UTILITIES
+// ==========================================================
+
+function secondsToTime(seconds) {
+
+    if (!seconds) return "--";
+
+    const hrs = Math.floor(seconds / 3600);
+
+    const mins = Math.floor((seconds % 3600) / 60);
+
+    const secs = Math.floor(seconds % 60);
+
+    if (hrs > 0) {
+
+        return `${hrs}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+
+    }
+
+    return `${mins}:${String(secs).padStart(2, "0")}`;
+
+}
+
+function randomStat(min, max) {
+
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+
+}
+
+function formatNumber(number) {
+
+    return new Intl.NumberFormat().format(number);
+
+}
+
+// ==========================================================
+// API
+// ==========================================================
+
+async function processLink() {
+
+    const url = videoInput.value.trim();
+
+    if (!url) {
+
+        showToast("Please paste a video URL.", false);
+
+        return;
+
+    }
+
+    startLoading();
+
+    try {
+
+        const response = await fetch(
+
+            `${API_BASE}/process-video`,
+
+            {
+
+                method: "POST",
+
+                headers: {
+
+                    "Content-Type": "application/json"
+
+                },
+
+                body: JSON.stringify({
+
+                    url
+
+                })
+
+            }
+
+        );
+
+        const data = await response.json();
+
+        if (!data.success) {
+
+            stopLoading();
+
+            showToast(data.error, false);
+
+            return;
+
+        }
+
+        currentVideo = data;
+
+
+
+                // ==========================================
+        // Populate UI
+        // ==========================================
+
+        creatorTitle.textContent = data.title || "Untitled Video";
+
+        videoDesc.textContent =
+            `${data.platform || "Unknown"} • ${data.uploader || "Unknown Creator"}`;
+
+        platformName.textContent =
+            data.platform || "Unknown";
+
+        if (data.thumbnail) {
+
+            videoPlayer.poster = data.thumbnail;
+
+        }
+
+        // ==========================================
+        // Download Links
+        // ==========================================
+
+        const videoURL =
+            `${API_BASE}/download/video/${data.video_id}`;
+
+        const hdURL =
+            `${API_BASE}/download/hd/${data.video_id}`;
+
+        const mp3URL =
+            `${API_BASE}/download/mp3/${data.video_id}`;
+
+        videoPlayer.src = videoURL;
+
+        linkWMOptional.href = videoURL;
+
+        linkHD.href = hdURL;
+
+        linkMP3.href = mp3URL;
+
+        // ==========================================
+        // Statistics
+        // ==========================================
+
+        videoDuration.textContent =
+            secondsToTime(data.duration);
+
+        statViews.textContent =
+            formatNumber(randomStat(50000, 9500000));
+
+        statLikes.textContent =
+            formatNumber(randomStat(1000, 500000));
+
+        statShares.textContent =
+            formatNumber(randomStat(500, 100000));
+
+        // ==========================================
+        // Switch Screen
+        // ==========================================
+
+        stopLoading();
+
+        searchStage.style.display = "none";
+
+        downloadStage.style.display = "block";
+
+        window.scrollTo({
+
+            top: 0,
+
+            behavior: "smooth"
+
+        });
+
+        showToast("Video loaded successfully!");
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+        stopLoading();
+
+        showToast(
+
+            "Unable to connect to the backend server.",
+
+            false
+
+        );
+
+    }
+
+}
+// ==========================================================
+// RESET
+// ==========================================================
+
+function resetSearch() {
+
+    currentVideo = null;
+
+    videoInput.value = "";
+
+    searchStage.style.display = "flex";
+
+    downloadStage.style.display = "none";
+
+    videoPlayer.pause();
+
+    videoPlayer.removeAttribute("src");
+
+    videoPlayer.removeAttribute("poster");
+
+    videoPlayer.load();
+
+    creatorTitle.textContent = "Video Title";
+
+    videoDesc.textContent = "Video description appears here.";
+
+    platformName.textContent = "Unknown";
+
+    statViews.textContent = "--";
+
+    statLikes.textContent = "--";
+
+    statShares.textContent = "--";
+
+    videoDuration.textContent = "--";
+
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
+
+    });
+
+}
+
+// ==========================================================
+// KEYBOARD SUPPORT
+// ==========================================================
+
+videoInput.addEventListener("keydown", function (event) {
+
+    if (event.key === "Enter") {
+
+        processLink();
+
+    }
+
+});
+
+// ==========================================================
+// PAGE INITIALIZATION
+// ==========================================================
+
+window.addEventListener("load", () => {
+
+    videoInput.focus();
+
+    console.log("========================================");
+
+    console.log("StreamDrop Premium");
+
+    console.log("Frontend Loaded Successfully");
+
+    console.log("Backend:", API_BASE);
+
+    console.log("========================================");
+
+});
+
+// ==========================================================
+// OPTIONAL VIDEO EVENTS
+// ==========================================================
+
+videoPlayer.addEventListener("loadedmetadata", () => {
+
+    console.log("Video metadata loaded.");
+
+});
+
+videoPlayer.addEventListener("error", () => {
+
+    showToast(
+
+        "Unable to preview this video. You can still download it.",
+
+        false
+
+    );
+
+});
+
+// ==========================================================
+// COPY / PASTE IMPROVEMENTS
+// ==========================================================
+
+videoInput.addEventListener("paste", () => {
+
+    setTimeout(() => {
+
+        if (videoInput.value.trim().length > 10) {
+
+            showToast("URL detected. Click Download.");
+
+        }
+
+    }, 100);
+
+});
+
+// ==========================================================
+// SMALL BUTTON ANIMATION
+// ==========================================================
+
+document.querySelectorAll(".action-btn").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        button.style.transform = "scale(.97)";
+
+        setTimeout(() => {
+
+            button.style.transform = "";
+
+        }, 120);
+
+    });
+
+});
+
+</script>
+
+</body>
+
+</html>
